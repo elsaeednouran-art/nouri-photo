@@ -1,3103 +1,528 @@
 <!DOCTYPE html>
-<!-- =====================================================
-  NOURI PHOTOGRAPHY - Landing Page
-  -------------------------------------------------------
-  Built to the same section order as the course template.
-  HOW TO EDIT THIS FILE (for beginners):
-  - Every section is marked with a big comment banner.
-  - To change text: replace the words between the tags.
-  - To change an image: replace the file name inside src="...".
-    All photos live in the "images" folder next to this file.
-    Do not rename the photos, the page looks for these names.
-  - The styling lives in css/style.css
-  - The page uses only HTML and CSS. No JavaScript, and nothing on the
-    page reaches out to the internet: the fonts live in the "fonts"
-    folder, the photos in the "images" folder.
-====================================================== -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <!-- This line makes the site fit mobile screens -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nouri Photography | Capture Your Moments</title>
-
-  <!-- Tab icon: a small rose N on the dark background -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171320'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23f2c3cd'%3EN%3C/text%3E%3C/svg%3E" />
-
-  <!-- The two fonts (Cormorant Garamond and Poppins) are stored in the
-       "fonts" folder next to this file, so the page loads nothing from
-       the internet. The @font-face lines that point at them are at the
-       top of css/style.css. -->
-
-  <!-- Our own stylesheet -->
-  <!-- stylesheet inlined so the page cannot render unstyled if the css request fails -->
-  <style>
-/* =====================================================
-   NOURI PHOTOGRAPHY - Stylesheet
-   -----------------------------------------------------
-   The file is organized by section, same order as
-   index.html, so you can find each part easily.
-
-   HOW THE COLOURS WORK
-   Every colour is written once at the top (see :root).
-   Change a value there and the whole site follows.
-   The palette is warm and quiet on purpose: the photos
-   are warm, so the page around them stays soft.
-
-   Every hover effect in this file is pure CSS.
-   There is no JavaScript anywhere on the page.
-====================================================== */
-
-/* ---------- The two typefaces ----------
-   Both fonts are stored in the "fonts" folder next to this file, so the
-   page fetches nothing from the internet: no Google Fonts, no CDN, no
-   external stylesheet, nothing. Cormorant Garamond is the serif used for
-   the big headings, Poppins the sans used for the small text.
-   Both are free to use and to pass on under the SIL Open Font License;
-   the two licence files sit in the same folder.
-   If that folder ever goes missing the browser drops back to Georgia and
-   Arial, so the page still reads properly. */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/CormorantGaramond.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/CormorantGaramond.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/CormorantGaramond-Italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/Poppins-300.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Poppins-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/Poppins-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/Poppins-600.woff2') format('woff2');
-}
-
-/* ---------- Colour + font tokens ---------- */
-:root {
-  --ink: #171320;         /* near black with a warm purple tint */
-  --ink-soft: #221c2b;    /* one step lighter, for cards on dark */
-  --ivory: #fcfaf7;       /* warm off white, the main background */
-  --sand: #f4ede7;        /* the second background, for alternation */
-  --rose: #a8465c;        /* the accent: a deep dusty rose */
-  --rose-dark: #8d3648;   /* the accent, one step darker for hovers */
-  --rose-soft: rgba(168, 70, 92, 0.2); /* accent at 20%, for soft fills */
-  --muted: #6e6572;       /* grey text */
-  --line: #e8ded6;        /* hairlines and card borders */
-
-  /* ---------- The one hover spec, shared by every card ----------
-     The six offer cards, the three service cards, the pricing
-     cards, the team cards and the news cards all use these five
-     values, so no card can drift away from the others.
-     The shadow is made of the accent colour instead of black,
-     so it stays warm and soft on the ivory page. */
-  --hover-time: 0.3s;                        /* how long it takes */
-  --sweep-time: 0.2s;                        /* the fill, the same 0.2s his cards take */
-  --hover-ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* eases out, no snap */
-  --shadow-hover: 0 8px 18px rgba(168, 70, 92, 0.16),
-                  0 24px 48px rgba(168, 70, 92, 0.30);
-
-  /* ---------- The resting shadow ----------
-     One value, used by all four card types (services, prices, team,
-     news), so the cards never drift apart. It is deliberately light:
-     two layers, a 1px contact shadow and a soft 16px drop, both in the
-     ink colour at very low opacity. The hairline border stays as well.
-     Change it here and every card follows. */
-  --shadow-card: 0 1px 2px rgba(23, 19, 32, 0.04),
-                 0 6px 16px rgba(23, 19, 32, 0.05);
-
-  /* The panel that hangs under the menu (the Blog sub-links) needs a
-     little more, or it disappears over a photo. */
-  --shadow-panel: 0 5px 5px -5px rgba(23, 19, 32, 0.32),
-                  0 14px 30px rgba(23, 19, 32, 0.14);
-  --card-tint: #f7e9ec;   /* the rose wash a hovered card fills with */
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --sans: 'Poppins', Arial, sans-serif;
-}
-
-/* ---------- General / reset ---------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box; /* makes sizes easier to predict */
-}
-
-html {
-  scroll-behavior: smooth; /* smooth scroll when clicking menu links */
-}
-
-body {
-  font-family: var(--sans);
-  font-weight: 300;
-  color: var(--ink);
-  background: var(--ivory);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* Centered content wrapper, max 1120px wide */
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* ---------- Section rhythm ----------
-   One padding value for every section, a little wider than before,
-   so the page breathes between blocks instead of stacking them. */
-.section {
-  padding: 150px 0;
-  scroll-margin-top: 80px; /* stops the fixed menu covering the title */
-}
-
-/* The second background, used on alternating sections */
-.section-grey {
-  background: var(--sand);
-}
-
-/* Small uppercase label that sits above every section title */
-.eyebrow {
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--rose);
-  margin-bottom: 20px;
-}
-
-.eyebrow.left {
-  text-align: left;
-}
-
-/* Section headings, in the serif face */
-.section-title {
-  font-family: var(--serif);
-  text-align: center;
-  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 20px;
-}
-
-/* The second word of a heading in the accent colour */
-.section-title span {
-  color: var(--rose);
-}
-
-.section-title.left {
-  text-align: left;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.96rem;
-  max-width: 520px;
-  margin: 0 auto 76px;
-}
-
-/* Reusable buttons: small, wide letter spacing, pill shape */
-.btn {
-  display: inline-block;
-  padding: 14px 36px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  cursor: pointer;
-  border: 1px solid var(--rose);
-}
-
-.btn-primary {
-  background: var(--rose);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--rose-dark);
-  border-color: var(--rose-dark);
-}
-
-/* His buttons do not change colour on hover, they fade: 0.2s opacity. */
-.btn:hover {
-  opacity: 0.85;
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--rose);
-}
-
-/* ============================================================
-   1. NAVBAR
-   ============================================================ */
-.navbar {
-  position: fixed; /* stays at the top while scrolling */
-  top: 0;
-  left: 0;
-  width: 100%;
-  /* Semi-transparent, so the hero photo shows through the bar a little
-     while the words stay easy to read over it and over the cream
-     sections further down. */
-  background: rgba(23, 19, 32, 0.88);
-  backdrop-filter: blur(14px);
-  border-top: 2px solid rgba(168, 70, 92, 0.45); /* thin accent line above the menu */
-  z-index: 100;
-}
-
-/* Three groups spread across the whole bar: the search box on the far
-   left, the menu in the middle, the brand on the far right. A grid with
-   two equal outer columns is what keeps the menu exactly centred, since
-   the brand and the search pill are different widths. */
-.nav-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  column-gap: 24px;
-  height: 76px;
-}
-
-/* The bar spans the whole window rather than the 1120px content column,
-   so the three groups can sit well apart instead of being boxed in. */
-.navbar .nav-inner {
-  max-width: none;
-  padding-left: 48px;
-  padding-right: 48px;
-}
-
-.nav-inner .nav-search {
-  grid-column: 1;
-  grid-row: 1;          /* all three sit on the same line */
-  justify-self: start;
-}
-
-.nav-inner nav {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
-}
-
-/* The right-hand group holds the brand on its own now that contact
-   is one of the menu links. It sits in the third column, so the menu
-   stays centred between two equal columns. */
-.nav-inner .nav-right {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.logo {
-  font-family: var(--serif);
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: opacity 0.25s ease;
-}
-
-.logo:hover {
-  opacity: 0.82;
-}
-
-.logo span {
-  color: #d98a99; /* second word in a soft rose */
-  font-style: italic;
-}
-
-/* Search box in the menu (decoration only, no JavaScript) */
-.nav-search {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 30px;
-  padding: 8px 18px;
-  margin-left: 0;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* The search box answers the mouse and the keyboard, so it never
-   feels like a dead decoration. Both states use the rose accent. */
-.nav-search:hover {
-  background: rgba(255, 255, 255, 0.10);
-  border-color: rgba(168, 70, 92, 0.65);
-}
-
-.nav-search:hover .search-icon {
-  color: var(--rose);
-}
-
-.nav-search:focus-within {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--rose);
-  box-shadow: 0 0 0 3px rgba(168, 70, 92, 0.18);
-}
-
-.nav-search:focus-within .search-icon {
-  color: var(--rose);
-}
-
-.nav-search:focus-within input::placeholder {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.search-icon {
-  width: 15px;
-  height: 15px;
-  color: #a49aad;
-  flex: none;
-  transition: color 0.25s ease;
-}
-
-.nav-search input {
-  background: none;
-  border: none;
-  outline: none;
-  color: #fff;
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  width: 120px;
-}
-
-.nav-search input::placeholder {
-  color: #a49aad;
-  transition: color 0.25s ease;
-}
-
-.nav-links {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 24px;          /* room between the words */
-  list-style: none;
-}
-
-/* The menu link: the colour changes and a thin underline
-   grows from the left under the word (template effect). */
-.nav-links a {
-  position: relative;
-  color: rgba(255, 255, 255, 0.92);
-  text-decoration: none;
-  font-size: 0.84rem;   /* larger, so the menu reads at a glance */
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  white-space: nowrap;  /* CONTACT US stays on one line */
-  text-transform: uppercase;
-  padding-bottom: 7px;
-  transition: color 0.3s ease;
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;                 /* the same weight as the template's */
-  width: 0;                    /* hidden by default */
-  background: var(--rose);
-  transition: width 0.2s ease; /* the underline grows in 0.2s, as his does */
-}
-
-.nav-links a:hover {
-  color: #f0bcc6;
-}
-
-.nav-links a:hover::after {
-  width: 100%; /* full width of the word */
-}
-
-/* The link for the page you are on keeps the underline, in the accent */
-.nav-links a[aria-current="page"] {
-  color: #fff;
-}
-
-.nav-links a[aria-current="page"]::after {
-  width: 100%;
-}
-
-/* ---------- Blog dropdown ----------
-   The panel copies the template's: a light card that hangs under the
-   word, rounded corners, a shadow to lift it off the photo, and roomy
-   rows. The colours are hers: ivory panel, ink words, rose on hover. */
-.nav-links .has-dropdown {
-  position: relative;
-}
-
-.nav-links .dropdown {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  min-width: 236px;
-  padding: 10px 0;
-  list-style: none;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--shadow-panel);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 8px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-  z-index: 120;
-}
-
-/* Hover opens it with a mouse, focus opens it from the keyboard, and
-   moving the pointer or the focus away closes it again. That is all the
-   CSS can do on its own: there is no Escape key and no click-outside,
-   because both of those need a script. */
-.nav-links .has-dropdown:hover > .dropdown,
-.nav-links .has-dropdown:focus-within > .dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-
-/* The sub-links: not uppercase and not letter-spaced, so they read as
-   quiet labels under the word Blog. */
-.nav-links .dropdown a {
-  display: block;
-  padding: 11px 22px;
-  color: var(--ink);
-  font-size: 0.86rem;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-  text-align: left;
-  white-space: nowrap;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.nav-links .dropdown a::after {
-  display: none; /* the panel does not need the menu's underline */
-}
-
-.nav-links .dropdown a:hover,
-.nav-links .dropdown a:focus-visible {
-  color: var(--rose);
-  background: var(--sand);
-}
-
-/* The menu button only exists on small screens (see the media query) */
-.nav-burger {
-  display: none;
-}
-
-/* The phone menu opens from a checkbox at the top of the page: the
-   burger is a <label> for it. The box itself is invisible and only
-   there to hold the open/closed state, so it stays hidden on wide
-   screens, where the menu is already open. */
-.menu-toggle {
-  display: none;
-}
-
-/* The dim layer behind the open phone menu. It is a second <label> for
-   the same checkbox, so tapping the page behind the menu closes it. */
-.menu-scrim {
-  display: none;
-}
-
-/* ============================================================
-   2. HERO
-   ============================================================ */
-.hero {
-  /* Background photo: image-92171fc1.jpg inside the images folder.
-     To change it, put another photo in images/ with the same file
-     name, or change the file name in the line below. */
-  background: url('/images/image-92171fc1.jpg') center 32%/cover no-repeat;
-  height: 100vh; /* full screen height */
-  min-height: 640px;
-  display: flex;
-  align-items: center;
-  padding-top: 76px; /* leaves room for the fixed menu */
-  overflow: hidden; /* the soft glow behind the headline reaches past the
-                       screen edge; this stops it creating a sideways scroll
-                       on a phone */
-}
-
-/* Dark layer over the photo so the text stays readable */
-.hero-overlay {
-  background: linear-gradient(rgba(23, 19, 32, 0.74), rgba(23, 19, 32, 0.5));
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-}
-
-.hero-content {
-  position: relative;
-  text-align: center;
-  color: #fff;
-}
-
-/* A soft pool of shade right behind the headline, so the words never
-   fight a bright dress or a window. It fades out, so the photo stays. */
-.hero-content::before {
-  content: "";
-  position: absolute;
-  inset: -46px -80px;
-  z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(23, 19, 32, 0.58) 0%, rgba(23, 19, 32, 0) 72%);
-}
-
-.hero-content h1 {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 6.6vw, 5.4rem);
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 22px;
-}
-
-/* The italic word in the headline */
-.hero-content h1 em {
-  font-style: italic;
-  color: #f0c3cc;
-}
-
-.hero-content p {
-  font-size: 0.98rem;
-  font-weight: 300;
-  max-width: 540px;
-  margin: 0 auto 38px;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-/* Hero buttons are outlined white on the dark photo.
-   On hover they fill with the accent colour fast
-   (0.12s, the same speed as the template). */
-.hero .btn-outline {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.75);
-  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-}
-
-.hero .btn-outline:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-  color: #fff;
-}
-
-/* ============================================================
-   3. THREE CARDS (the template's "Our Chocolate" row)
-   ============================================================ */
-.cards-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
-  gap: 36px;
-}
-
-.feature-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 52px 36px;
-  text-align: center;
-  transition: box-shadow var(--hover-time) var(--hover-ease),
-              border-color var(--hover-time) var(--hover-ease);
-}
-
-.feature-card:hover {
-  border-color: var(--rose);
-  box-shadow: var(--shadow-hover);
-}
-
-/* The soft fill that slides down over the card.
-   The colour is the accent at 20%, so it is light and
-   see-through and any photo under it stays visible. */
-.feature-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--rose-soft);
-  transform: translateY(-105%);      /* parked above the card */
-  transition: transform 0.55s ease;  /* the slide speed */
-  z-index: 1;
-  pointer-events: none;
-}
-
-.feature-card:hover::before {
-  transform: translateY(0);
-}
-
-/* Everything inside the card stays above the fill */
-.feature-card > * {
-  position: relative;
-  z-index: 2;
-}
-
-.feature-icon {
-  margin-bottom: 24px;
-}
-
-/* The SVG icons take their colour from this rule.
-   currentColor means the icon uses the text colour around it. */
-.feature-icon svg,
-.service-icon svg {
-  width: 42px;
-  height: 42px;
-  color: var(--rose);
-  margin: 0 auto;
-}
-
-.feature-card h3 {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 24px;
-}
-
-.read-more {
-  color: var(--rose);
-  text-decoration: none;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: color 0.25s ease;
-}
-
-/* The small links darken and underline when the mouse is on them */
-.read-more:hover {
-  color: var(--rose-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ============================================================
-   4. OUR FEATURE (image grid with the hover overlay)
-   ============================================================ */
-.title-pill {
-  text-align: center;
-  margin-bottom: 56px;
-}
-
-.title-pill h2 {
-  display: inline-block;
-  border: 1px solid var(--rose);
-  border-radius: 40px;
-  padding: 13px 52px;
-  font-family: var(--serif);
-  font-size: 1.7rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.feature-tile {
-  position: relative;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #ddd;
-  aspect-ratio: 4 / 5; /* every tile is the same portrait shape */
-}
-
-.feature-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* fills the box without stretching */
-  object-position: center; /* every photo is cropped from the same place */
-  transition: transform 0.6s ease;
-}
-
-/* On hover the photo zooms a little */
-.feature-tile:hover img {
-  transform: scale(1.06);
-}
-
-/* The dark layer with the category name and the two round buttons.
-   It is invisible by default and fades in over 0.3s. */
-.tile-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(23, 19, 32, 0.72);
-  color: #fff;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.feature-tile:hover .tile-overlay {
-  opacity: 1;
-}
-
-.tile-label {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 0.66rem;
-  color: #e3a3b0;
-}
-
-.tile-overlay h3 {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-/* The two round buttons fade up slightly after the overlay */
-.tile-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 16px;
-  transform: translateY(8px);
-  opacity: 0;
-  transition: transform 0.35s ease 0.05s, opacity 0.35s ease 0.05s;
-}
-
-.feature-tile:hover .tile-actions {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.tile-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.tile-btn svg {
-  width: 17px;
-  height: 17px;
-}
-
-.tile-btn:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-  transform: translateY(-2px);
-}
-
-/* ============================================================
-   5. WHAT WE OFFER (six cards, shared hover)
-   ============================================================ */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;                     /* real space between the six boxes */
-}
-
-/* Each box is a card: white on the ivory page, so the six read as six */
-.service-box {
-  padding: 52px 36px;
-  text-align: center;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  box-shadow: var(--shadow-card);
-  transition: box-shadow var(--hover-time) var(--hover-ease),
-              border-color var(--hover-time) var(--hover-ease),
-              background-color var(--hover-time) var(--hover-ease);
-}
-
-/* On hover the card fills with a rose wash, the hairline warms to the
-   accent and a soft rose shadow drops under it. The card does not move:
-   the shadow and the fill do the work (shared spec, see :root) */
-.service-box:hover {
-  border-color: var(--rose);
-  box-shadow: var(--shadow-hover);
-}
-
-.service-icon {
-  margin-bottom: 22px;
-}
-
-.service-box h3 {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.service-box p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* ============================================================
-   6. WHY CHOOSE US
-   ============================================================ */
-.why-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 110px;
-  align-items: center;
-}
-
-.why-text p {
-  color: var(--muted);
-  font-size: 0.96rem;
-  margin: 22px 0 44px;
-}
-
-.why-list {
-  list-style: none;
-  display: grid;
-  gap: 26px;
-}
-
-.why-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  line-height: 1.6;
-  font-size: 0.93rem;
-  color: #3a3340;
-}
-
-.why-list svg {
-  width: 16px;
-  height: 16px;
-  color: var(--rose);
-  flex: none;
-  margin-top: 5px;
-}
-
-.why-media {
-  text-align: center;
-}
-
-/* ---------- Why choose us: one fixed photo, dots as decoration ----------
-   Matching the template: the dots sit under the photo and hovering one only
-   changes its colour. The photo never swaps, so there are no radios here and
-   nothing to click. No JavaScript. */
-.why-slider {
-  position: relative;
-}
-
-.why-image {
-  height: 470px;
-  overflow: hidden;
-  border-radius: 4px;
-  box-shadow: 0 24px 50px rgba(23, 19, 32, 0.14);
-}
-
-.why-slide {
-  height: 100%;
-  margin: 0;
-}
-
-.why-slide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The dots sit under the photo, one row, centred */
-.dots {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 24px;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #cfc3bb;
-  transition: background 0.25s ease;
-}
-
-/* The first dot is filled, the way the template shows the current bullet */
-.dot.is-active {
-  background: var(--rose);
-}
-
-.dot:hover {
-  background: var(--rose);
-}
-
-/* ============================================================
-   7. STATS STRIP
-   ============================================================ */
-.stats {
-  background: var(--ink);
-  padding: 100px 0;
-}
-
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  text-align: center;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.stat-number {
-  display: block;
-  font-family: var(--serif);
-  font-size: 3.4rem;
-  font-weight: 500;
-  color: #f2c3cd;   /* light enough to read on the dark strip */
-  line-height: 1.1;
-}
-
-.stat-label {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-/* ---------- The numbers count up as the strip arrives ----------
-   Pure CSS, no script: a registered custom property is animated from 0
-   up to the number, and a counter prints it. The animation is tied to
-   the scroll (animation-timeline: view()), so the four figures count as
-   the dark strip comes into view, the way the template's do.
-   The plain number stays in the HTML: a browser that cannot do this, or
-   a reader who asked for reduced motion, simply sees the real number. */
-@property --n1 { syntax: '<integer>'; inherits: false; initial-value: 0; }
-@property --n2 { syntax: '<integer>'; inherits: false; initial-value: 0; }
-@property --n3 { syntax: '<integer>'; inherits: false; initial-value: 0; }
-@property --n4 { syntax: '<integer>'; inherits: false; initial-value: 0; }
-
-@keyframes count-1 { from { --n1: 0; } to { --n1: 320; } }
-@keyframes count-2 { from { --n2: 0; } to { --n2: 180; } }
-@keyframes count-3 { from { --n3: 0; } to { --n3: 12; } }
-@keyframes count-4 { from { --n4: 0; } to { --n4: 90; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .stat-1 { counter-reset: s1 var(--n1); }
-    .stat-2 { counter-reset: s2 var(--n2); }
-    .stat-3 { counter-reset: s3 var(--n3); }
-    .stat-4 { counter-reset: s4 var(--n4); }
-
-    .stat-1 { animation: count-1 linear both; }
-    .stat-2 { animation: count-2 linear both; }
-    .stat-3 { animation: count-3 linear both; }
-    .stat-4 { animation: count-4 linear both; }
-
-    .stat-1, .stat-2, .stat-3, .stat-4 {
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
-
-    /* The printed counter replaces the plain digits, so the real number
-       is hidden from the screen and drawn back at full size by ::after */
-    .stat-number {
-      font-size: 0;
-    }
-
-    .stat-number::after {
-      font-size: 3.4rem;
-      content: counter(s1);
-    }
-
-    .stat-2 .stat-number::after { content: counter(s2); }
-    .stat-3 .stat-number::after { content: counter(s3); }
-    .stat-4 .stat-number::after { content: counter(s4) "k"; }
-  }
-}
-
-/* The engineer's cards fill but leave most of the words dark, so half the
-   card goes unreadable. Hers do not copy that: everything inside a filled
-   card goes white together, which is the whole point of the fill. */
-.service-box:hover, .feature-card:hover, .price-card:hover,
-.team-card:hover, .news-card:hover,
-.service-box:hover *, .feature-card:hover *, .price-card:hover *,
-.team-card:hover *, .news-card:hover * {
-  color: #fff;
-}
-
-/* The button inside a filled pricing card turns white so it stays visible
-   on her rose instead of disappearing into it. */
-.price-card:hover .btn-outline {
-  background: #fff;
-  border-color: #fff;
-  color: var(--rose-dark);
-}
-
-/* His pricing, team and news cards fill from the TOP edge down instead
-   of from the side, so these three keep his direction and take her rose. */
-.price-card::before,
-.team-card::before,
-.news-card::before {
-  width: 100%;
-  height: 0%;
-  transition: height 0.2s ease;
-}
-
-.price-card:hover::before,
-.team-card:hover::before,
-.news-card:hover::before {
-  height: 100%;
-}
-
-/* ============================================================
-   8. PRICING TABLE
-   ============================================================ */
-.price-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  box-shadow: var(--shadow-card);
-  padding: 52px 36px;
-  text-align: center;
-  transition: background-color var(--hover-time) var(--hover-ease),
-              box-shadow var(--hover-time) var(--hover-ease),
-              border-color var(--hover-time) var(--hover-ease);
-}
-
-/* On hover the fill takes the rose wash, the accent hairline appears
-   and the soft rose shadow drops under it. The card does not move. */
-.price-card:hover {
-  border-color: var(--rose);
-  box-shadow: var(--shadow-hover);
-}
-
-.price-currency {
-  margin: 16px auto 40px;
-  text-align: center;
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--rose-dark); /* says the currency out loud, not in small print */
-}
-
-/* Every package lists the same rows in the same order, so the
-   three cards line up. The bracketed values are hers to set. */
-.price-card .price-specs li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-}
-
-.price-card .price-specs b {
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.price-card h3 {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.price-card .price {
-  font-family: var(--serif);
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: var(--rose);
-  margin: 18px 0 22px;
-}
-
-.price-card .price span {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.price-card ul {
-  list-style: none;
-  margin-bottom: 28px;
-}
-
-.price-card li {
-  padding: 11px 0;
-  border-bottom: 1px solid #f4ece7;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.price-card .btn-outline:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-  color: #fff;
-}
-
-/* ============================================================
-   9. TEAM BANNER
-   ============================================================ */
-/* The founders band: a full-width strip of photograph, with the two of
-   them standing on it. The photo sits in its own layer so it can drift
-   still: the drift needed a script. The veils keep the words readable. */
-.team-banner {
-  position: relative;
-  overflow: hidden;
-  padding: 120px 0;
-  background: var(--ink);
-}
-
-.banner-bg {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -18%;
-  bottom: -18%;          /* extra height, so the drift never shows an edge */
-  background: url('/images/image-1f6f7294.jpg') center/cover no-repeat;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-}
-
-/* Two veils: one flattens the photo, the second warms it towards her rose */
-.banner-veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(23, 19, 32, 0.82), rgba(23, 19, 32, 0.7)),
-              radial-gradient(120% 100% at 50% 0%, rgba(168, 70, 92, 0.28), transparent 70%);
-}
-
-.banner-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  gap: 90px;
-  padding: 0 30px;
-  text-align: center;
-}
-
-.banner-member {
-  /* 420px, not 340: the two paragraphs are hers, word for word, and the
-     longer of the two needs this much room to sit in two lines. Both
-     members then finish on the same line at the bottom. */
-  max-width: 420px;
-  color: var(--ivory);
-}
-
-.banner-avatar {
-  width: 118px;
-  height: 118px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-}
-
-.banner-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.banner-member h3 {
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-/* The role in her rose, lightened enough to read on the photograph */
-.banner-role {
-  display: inline-block;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #e9a3b1;
-  margin-bottom: 16px;
-}
-
-.banner-member p {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.95rem;
-  line-height: 1.75;
-}
-
-/* His wide photo bands use background-attachment: fixed, which is what
-   makes the picture drift as the page scrolls. Same here, but only on a
-   real desktop pointer: iOS and every phone keep the still photo. */
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  .banner-bg {
-    top: 0;
-    bottom: 0;
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 900px) {
-  .team-banner { padding: 80px 0; }
-  .banner-inner { flex-direction: column; align-items: center; gap: 54px; padding: 0 24px; }
-  .banner-bg { top: -8%; bottom: -8%; }
-
-  /* On a phone the band is only as wide as the screen, so the measure
-     cannot grow the way it does on a desktop. The type steps down
-     instead, just enough for both paragraphs to keep two lines each.
-     Her words are never cut. */
-  .banner-member p { font-size: 0.84rem; }
-}
-
-@media (max-width: 380px) {
-  .banner-member p { font-size: 0.76rem; }
-}
-
-/* ============================================================
-   10. OUR TEAM
-   ============================================================ */
-.team-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  box-shadow: var(--shadow-card);
-  padding: 46px 30px;
-  text-align: center;
-  transition: border-color var(--hover-time) var(--hover-ease),
-              box-shadow var(--hover-time) var(--hover-ease),
-              background-color var(--hover-time) var(--hover-ease);
-}
-
-/* On hover the card fills with the rose wash, a thin accent border
-   appears and the soft rose shadow drops under it (shared spec) */
-.team-card:hover {
-  border-color: var(--rose);
-  box-shadow: var(--shadow-hover);
-}
-
-/* The photo area: the monogram plus the two social buttons that fade in
-   on hover, the way the template's team cards do. */
-.team-photo {
-  position: relative;
-  width: 128px;
-  margin: 0 auto 24px;
-}
-
-/* Monogram avatar: a rose circle with the initials, used wherever a
-   real portrait photo would sit */
-.team-avatar {
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  background: var(--rose);
-  color: var(--ivory);
-  font-family: var(--serif);
-  font-size: 2.4rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  transition: filter var(--hover-time) var(--hover-ease);
-}
-
-/* Inside the photo area the avatar needs no margin of its own */
-.team-photo > .team-avatar {
-  margin: 0;
-}
-
-/* A real photo where a monogram used to be. Same circle, same size and
-   same place on the card; the picture is cropped to fill it and the face
-   sits where the initials used to. The file is already a square crop, so
-   object-position can stay centred. */
-.team-avatar-photo {
-  overflow: hidden;
-  background: var(--sand);
-}
-
-.team-avatar-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* The portrait dims a little while the card is hovered, so the two
-   buttons that appear beside it read clearly */
-.team-card:hover .team-avatar,
-.team-card:focus-within .team-avatar {
-  filter: brightness(0.88);
-}
-
-/* The two social buttons sit down the right-hand side of the photo.
-   They are invisible until the card is hovered, then they fade and
-   slide in over the same 0.3s as everything else on the page. */
-.team-social {
-  position: absolute;
-  top: 4px;
-  left: calc(100% + 10px);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  opacity: 0;
-  transform: translateX(6px);
-  pointer-events: none;
-  transition: opacity var(--hover-time) var(--hover-ease),
-              transform var(--hover-time) var(--hover-ease);
-}
-
-.team-card:hover .team-social,
-.team-card:focus-within .team-social {
-  opacity: 1;
-  transform: translateX(0);
-  pointer-events: auto;
-}
-
-.team-social .social-link {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #fff;
-  border: 1px solid var(--rose-soft);
-  color: var(--rose);
-  transition: background var(--hover-time) var(--hover-ease),
-              border-color var(--hover-time) var(--hover-ease),
-              color var(--hover-time) var(--hover-ease);
-}
-
-.team-social .social-link:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-  color: #fff;
-}
-
-.team-social svg {
-  width: 15px;
-  height: 15px;
-}
-
-.banner-avatar {
-  width: 118px;
-  height: 118px;
-  font-size: 2.1rem;
-  margin-bottom: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.team-bio {
-  flex: 1 1 auto;
-  margin: 16px auto 0;
-  max-width: 30ch;
-  font-size: 0.84rem;
-  line-height: 1.8;
-  color: var(--muted);
-  min-height: 58px; /* keeps the three cards the same height */
-}
-
-.team-card img {
-  width: 128px;
-  height: 128px;
-  border-radius: 50%; /* makes the photo a circle */
-  object-fit: cover;
-  margin: 0 auto 20px;
-  border: 1px solid var(--line);
-}
-
-.team-card h3 {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-.team-card span {
-  color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-/* ============================================================
-   11. RECENT NEWS
-   ============================================================ */
-.news-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  transition: background-color var(--hover-time) var(--hover-ease),
-              box-shadow var(--hover-time) var(--hover-ease),
-              border-color var(--hover-time) var(--hover-ease);
-}
-
-/* The first card's photo is a tall portrait whose faces sit near the top,
-   so it is cropped from the top edge instead of the middle. */
-.news-card:nth-child(1) img {
-  object-position: center top;
-}
-
-/* On hover the card fills with the rose wash, the photo dims a little
-   and the soft rose shadow drops under it. The card does not move. */
-.news-card:hover {
-  border-color: var(--rose);
-  box-shadow: var(--shadow-hover);
-}
-
-.news-card img {
-  height: auto;
-  aspect-ratio: 4 / 3;   /* every card picture the same shape */
-  width: 100%;
-  object-fit: cover;
-  object-position: center;       /* centred by default, see the override below */
-  transition: filter 0.3s ease;
-}
-
-.news-card:hover img {
-  filter: brightness(0.9);
-}
-
-.news-body {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  padding: 30px;
-}
-
-.news-body .read-more {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-.news-meta {
-  display: flex;
-  gap: 16px;
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-
-.news-meta span:first-child {
-  color: var(--rose);
-}
-
-.news-body h3 {
-  font-family: var(--serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.25;
-  margin-bottom: 10px;
-}
-
-.news-body p {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-bottom: 14px;
-}
-
-/* ============================================================
-   12. FOOTER (brand and social links, contact form beside them)
-   ============================================================ */
-.footer {
-  background: var(--ink);
-  color: #fff;
-  padding: 110px 0 34px;
-}
-
-/* Two columns: the brand and its links on the left, the form on the right.
-   The gap is wide, so the two sides never crowd each other. */
-.footer-top {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 90px;
-  align-items: center; /* the short brand block sits beside the middle of
-                          the form instead of stranded at the top */
-  text-align: left;
-}
-
-.footer-brand {
-  padding-top: 6px;
-}
-
-.footer-logo {
-  font-family: var(--serif);
-  font-size: 1.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.footer-logo span {
-  color: #d98a99;
-  font-style: italic;
-}
-
-.footer-text {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.88rem;
-  margin: 12px 0 34px;
-  max-width: 32ch;
-}
-
-.social-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: flex-start;
-  margin-bottom: 0;
-}
-
-/* Round social buttons. The fill fades IN fast (0.15s) and
-   fades OUT slowly (0.5s), the same timing as the template. */
-.social-links .social-link {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: var(--ink-soft);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.social-links .social-link svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-}
-
-.social-links .social-link:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-}
-
-/* ---------- Contact form in the footer ----------
-   Plain HTML, so the browser checks the required fields on its own.
-   The fields are quiet lines on the dark background, not white boxes,
-   so the footer stays calm next to the photos above it. */
-.footer-title {
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
-  font-weight: 600;
-  line-height: 1.15;
-  margin-bottom: 14px;
-}
-
-.footer-note {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.88rem;
-  max-width: 44ch;
-  margin-bottom: 34px;
-}
-
-.contact-form {
-  display: grid;
-  gap: 22px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.form-field {
-  display: grid;
-  gap: 9px;
-}
-
-.form-field span {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.form-field input,
-.form-field textarea {
-  width: 100%;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  font-weight: 300;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  padding: 13px 16px;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.form-field textarea {
-  resize: vertical;
-  min-height: 128px;
-  line-height: 1.7;
-}
-
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: rgba(255, 255, 255, 0.32);
-}
-
-/* The same rose answer the search box gives in the menu */
-.form-field input:focus,
-.form-field textarea:focus {
-  outline: none;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--rose);
-  box-shadow: 0 0 0 3px rgba(168, 70, 92, 0.18);
-}
-
-.form-submit {
-  justify-self: start;
-  margin-top: 4px;
-  cursor: pointer;
-}
-
-.copy {
-  color: rgba(255, 255, 255, 0.42);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 30px;
-  margin-top: 90px;
-}
-
-/* ---------- Medium screens (900px to 1150px) ----------
-   Between a tablet and a laptop the menu, the search box and the brand
-   together are wider than the bar, which used to push the brand off the
-   right edge. The search box is decoration only, so it steps aside first
-   and the menu tightens a little. Nothing else changes. */
-@media (max-width: 1150px) {
-  .nav-search {
-    display: none;
-  }
-
-  .nav-links {
-    gap: 16px;
-  }
-}
-
-/* ============================================================
-   MOBILE STYLES (screens smaller than 900px)
-   The grids become one column so nothing is squeezed.
-   ============================================================ */
-@media (max-width: 900px) {
-
-  .nav-search,
-  .nav-links {
-    display: none; /* the menu hides on small screens */
-  }
-
-  /* ---------- The menu button (phones only) ----------
-     Her bar used to have no way to reach the links on a phone at all.
-     The button is a <label> tied to the hidden checkbox at the top of
-     the page, so tapping it opens the menu with no script at all. It
-     sits at the left edge, absolutely placed, so the brand stays exactly
-     where it was: centred. */
-  .menu-toggle {
-    display: block;
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-  }
-
-  .nav-burger {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-
-  .nav-burger span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: #fff;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-  }
-
-  /* The checkbox itself is invisible, so its focus ring is drawn on the
-     burger instead: Tab to it, then Space, and the menu opens. */
-  #menu-toggle:focus-visible ~ .navbar .nav-burger {
-    outline: 2px solid var(--rose);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  /* Open: the three bars fold into a cross */
-  #menu-toggle:checked ~ .navbar .nav-burger span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  #menu-toggle:checked ~ .navbar .nav-burger span:nth-child(2) {
-    opacity: 0;
-  }
-
-  #menu-toggle:checked ~ .navbar .nav-burger span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* The open menu: a light panel under the bar, the same ivory as the
-     dropdown on a desktop, so the two read as one treatment. */
-  #menu-toggle:checked ~ .navbar .nav-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    max-height: calc(100vh - 76px);
-    overflow-y: auto;
-    padding: 8px 0 14px;
-    background: var(--ivory);
-    border-top: 1px solid var(--line);
-    /* His phone menu casts a hard block below itself (0 80px 0 0 in his
-       dark) so the panel reads as reaching the bottom of the screen.
-       Hers reaches the bottom by filling it, and keeps the same soft
-       shadow under the bar. */
-    min-height: calc(100vh - 76px);
-    box-shadow: var(--shadow-panel);
-    z-index: 160;
-  }
-
-  #menu-toggle:checked ~ .navbar .nav-links > li > a {
-    display: block;
-    padding: 14px 24px;
-    color: var(--ink);
-    font-size: 0.8rem;
-  }
-
-  #menu-toggle:checked ~ .navbar .nav-links > li > a::after {
-    display: none;
-  }
-
-  /* His phone menu fills the whole row with the accent colour under the
-     pointer, white words on top. Hers does the same in rose. */
-  #menu-toggle:checked ~ .navbar .nav-links > li > a:hover,
-  #menu-toggle:checked ~ .navbar .nav-links > li > a:focus {
-    background: var(--rose);
-    color: #fff;
-  }
-
-  /* The dim layer behind the open menu. Tapping it closes the menu,
-     because it is a second <label> for the same checkbox. It sits below
-     the bar's own layer, so the panel stays bright and readable. */
-  #menu-toggle:checked ~ .menu-scrim {
-    display: block;
-    position: fixed;
-    inset: 76px 0 0;
-    z-index: 90;
-    background: rgba(23, 19, 32, 0.42);
-  }
-
-  /* Inside the phone menu the Blog sub-links are a plain stacked list
-     that is always open. A phone has nothing to hover, and without a
-     script a tap could get stuck on a closed panel. */
-  .nav-links .dropdown {
-    position: static;
-    display: block;
-    min-width: 0;
-    padding: 2px 0 6px;
-    background: var(--sand);
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  .nav-links .dropdown a {
-    padding: 12px 34px;
-  }
-
-  /* With the menu and the search box gone, the brand takes the whole bar
-     and sits in the middle instead of stranded on the right. */
-  .nav-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .navbar .nav-inner {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .nav-inner .nav-right {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-
-  .section {
-    padding: 96px 0;
-  }
-
-  .hero-content h1 {
-    font-size: 2.6rem;
-  }
-
-  .cards-row,
-  .feature-grid,
-  .services-grid,
-  .stats-row,
-  .why-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .banner-inner {
-    flex-direction: column;
-    gap: 44px;
-  }
-
-  .why-image {
-    height: 340px;
-  }
-
-  /* The footer turns into one column: brand first, then the form,
-     with the same generous space between them as between sections. */
-  .footer {
-    padding: 80px 0 30px;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: 64px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .copy {
-    margin-top: 64px;
-  }
-}
-
-
-/* ============================================================
-   THE CARD HOVER: A DIAGONAL SWEEP
-   ------------------------------------------------------------
-   Every card family fills the same way, the way the template's
-   cards do: a panel slides in from the top left corner towards
-   the bottom right and covers the card, and the words on the
-   card turn white so they stay readable on the fill.
-
-   The fill is a rose gradient rather than one flat colour, so
-   the moving edge reads as a sweep and not as a shutter. Both
-   stops are dark enough that white text keeps at least 4.5:1
-   against every point of it (rose #a8465c is 5.6:1 against
-   white, rose-dark #8d3648 is 7.6:1).
-
-   The words change colour a moment after the sweep starts, so
-   white text never sits on the part of the card the fill has
-   not reached yet.
-   ============================================================ */
-.service-box,
-.price-card,
-.team-card,
-.news-card {
-  position: relative;
-  overflow: hidden;   /* keeps the sweep inside the rounded corner */
-  isolation: isolate;
-}
-
-.service-box::before,
-.price-card::before,
-.team-card::before,
-.news-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(135deg, #b8566c 0%, var(--rose-dark) 100%);
-  /* The edge of the fill is a straight diagonal, and it travels from the
-     top left corner to the bottom right one. At rest the triangle has no
-     size, so nothing shows. */
-  /* It fills the way the engineer's cards fill: a straight edge that
-     travels across the card from the left, in 0.2s, and the words go
-     white as it passes. No diagonal, no clip-path. */
-  width: 0%;
-  transition: width 0.2s ease;
-  pointer-events: none;
-}
-
-.service-box:hover::before,
-.price-card:hover::before,
-.team-card:hover::before,
-.news-card:hover::before {
-  /* the triangle grows past the far corner, so the card ends up covered */
-  width: 100%;
-}
-
-/* Everything inside the card sits above the sweep */
-.service-box > *,
-.price-card > *,
-.team-card > *,
-.news-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* A news card keeps its photograph above the fill, so hovering a
-   story never hides the picture: the body fills, the photo stays. */
-.news-card > img {
-  z-index: 2;
-}
-
-/* The words turn white only once the fill is already under them, which
-   is what keeps them readable: the delay is most of the sweep, and the
-   change itself is quick. The same delay runs the other way when the
-   mouse leaves, so the words stay white until the fill has gone. */
-:is(.service-box, .price-card, .team-card, .news-card) :is(h3, p, span, li, b, strong) {
-  transition: color 0s linear 0.16s;   /* instant: a crossfade would dip through grey */
-}
-
-:is(.service-box, .price-card, .team-card, .news-card):hover :is(h3, span, li, b, strong) {
-  color: #fff;
-}
-
-/* The paragraph is grey at rest, and grey on the rose fill would be
-   nearly invisible, so it steps to the ink colour the moment the fill
-   starts and then to white once the fill is under it. Steps, not a
-   fade, so no frame lands between the two colours. */
-:is(.service-box, .price-card, .team-card, .news-card):hover p {
-  animation: card-body-white var(--sweep-time) steps(1, end) forwards;
-}
-
-@keyframes card-body-white {
-  0% { color: var(--ink); }
-  77% { color: #fff; }
-}
-
-/* Services: the icon is drawn with the text colour, so it follows */
-.service-box:hover .service-icon {
-  color: #fff;
-}
-
-/* Prices: the figure, the currency note, the row lines and the button */
-.price-card:hover .price {
-  color: #fff;
-}
-
-.price-card:hover .price span {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.price-card:hover li {
-  border-bottom-color: rgba(255, 255, 255, 0.28);
-}
-
-.price-card:hover .btn-outline {
-  border-color: rgba(255, 255, 255, 0.85);
-  color: #fff;
-}
-
-.price-card:hover .btn-outline:hover {
-  background: #fff;
-  border-color: #fff;
-  color: var(--rose-dark);
-}
-
-/* Team: the photo frame and the two social buttons */
-.team-card:hover .team-avatar,
-.team-card:hover .team-photo > .team-avatar {
-  border-color: rgba(255, 255, 255, 0.65);
-}
-
-.team-card:hover .team-social .social-link {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #fff;
-}
-
-.team-card:hover .team-social .social-link:hover {
-  background: #fff;
-  color: var(--rose-dark);
-  border-color: #fff;
-}
-
-/* News: the small row above the title, and the link at the bottom */
-.news-card:hover .news-meta span {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.news-card:hover .read-more {
-  color: #fff;
-  border-bottom-color: rgba(255, 255, 255, 0.7);
-}
-
-
-/* ============================================================
-   THE LOADING CURTAIN
-   A short ivory curtain with the wordmark that lifts on its own
-   half a second after the page opens, the way the template's
-   preloader does. No script: it is one CSS animation, and it is
-   skipped for anyone who asked for reduced motion.
-   ============================================================ */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: var(--ivory);
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--ink);
-  animation: preloader-out 0.45s ease 0.5s forwards;
-}
-
-.preloader em {
-  font-style: italic;
-  color: var(--rose);
-}
-
-@keyframes preloader-out {
-  to { opacity: 0; visibility: hidden; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader { animation-duration: 0.01s; animation-delay: 0s; }
-}
-
-/* ============================================================
-   BACK TO TOP
-   A small rose circle that takes you home again. It used to appear
-   only after you had scrolled past the hero; knowing where you are on
-   the page needs a script, so without one the button is simply always
-   there. It sits in the corner and never covers the words.
-   ============================================================ */
-.back-to-top {
-  position: fixed;
-  right: 26px;
-  bottom: 26px;
-  z-index: 150;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ivory);
-  border: 1px solid var(--rose);
-  color: var(--rose);
-  text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.back-to-top:hover {
-  background: var(--rose);
-  color: #fff;
-}
-
-/* While the phone menu is open the dim layer covers the page, so the
-   button steps aside instead of floating over it. */
-#menu-toggle:checked ~ .back-to-top {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.back-to-top svg {
-  width: 18px;
-  height: 18px;
-}
-
-@media (max-width: 900px) {
-  .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
-}
-
-/* ============================================================
-   THE PHOTO LIGHTBOX
-   Clicking a portfolio tile opens the photograph on a dark sheet, the
-   way the template's works open. It is pure CSS: each photo is a link to
-   its own #shot-1, and the sheet carrying that id appears through
-   :target. The close link points back at #portfolio, which hides it
-   again. No script.
-   ============================================================ */
-
-/* The whole photo is one link, so a keyboard can reach it with Tab */
-.tile-open {
-  display: block;
-  height: 100%;
-  cursor: zoom-in;
-}
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: none;
-  place-items: center;
-  padding: 40px;
-  background: rgba(23, 19, 32, 0.92);
-}
-
-.lightbox:target {
-  display: grid;
-}
-
-.lightbox img {
-  position: relative;
-  z-index: 1;
-  max-width: min(1100px, 92vw);
-  max-height: 86vh;
-  border-radius: 6px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-}
-
-/* The landing spot the close links point at. Fixed, empty and invisible:
-   pointing at it changes the address without scrolling the page, because
-   a fixed element is always already in view. */
-#closed {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
-/* The dark around the photo is itself a close link, so a tap anywhere
-   outside the photo shuts it. It is kept out of the tab order: the
-   close button below is the one a keyboard uses. */
-.lightbox-scrim {
-  position: absolute;
-  inset: 0;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: transparent;
-  color: #fff;
-  font-size: 1.5rem;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.lightbox-close:hover {
-  background: var(--rose);
-  border-color: var(--rose);
-}
-
-@media (max-width: 900px) {
-  .lightbox { padding: 16px; }
-  .lightbox img { max-height: 78vh; }
-}
-
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nouri Photography | Capture Your Moments</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a8465c'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E" />
+<style>
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-300.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('fonts/Poppins-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/CormorantGaramond.woff2') format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('fonts/CormorantGaramond-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --ink:#171320;
+  --ivory:#fcfaf7;
+  --tint:#f7e9ec;
+  --tint-deep:#f0dfe4;
+  --rose:#a8465c;
+  --rose-dark:#8d3648;
+  --rose-light:#e9b6c1;
+  --muted:#6e6572;
+  --line:#e8ded6;
+  --sans:'Poppins',Arial,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;color:var(--muted);background:var(--ivory);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1140px;margin:0 auto;padding:0 15px}
+
+/* ============ NAVBAR ============ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--rose);height:58px}
+.nav-inner{display:flex;align-items:center;height:58px;gap:18px}
+.brand{font-weight:600;font-size:15px;color:#fff;letter-spacing:.3px;white-space:nowrap}
+.brand span{font-weight:300;color:rgba(255,255,255,.75)}
+.nav-search{position:relative;width:210px;flex:0 0 auto}
+.nav-search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:var(--rose);fill:none;stroke-width:2.2}
+.nav-search input{width:100%;height:26px;border:0;border-radius:999px;padding:0 12px 0 27px;font-family:var(--sans);font-size:11px;color:var(--ink);background:#fff;outline:none}
+.nav-search input::placeholder{color:#b4a9ae}
+.nav-links{display:flex;align-items:center;gap:21px;margin-left:auto}
+.nav-links>li{position:relative}
+.nav-links>li>a{font-size:11.5px;color:#fff;letter-spacing:.2px;display:block;padding:6px 0;transition:color .25s}
+.nav-links>li>a:hover{color:#ffe1e7}
+.nav-links>li>a::after{content:"";display:block;height:1.5px;width:0;background:#ffe1e7;transition:width .25s}
+.nav-links>li>a:hover::after{width:100%}
+.dropdown{position:absolute;top:100%;left:-14px;min-width:180px;background:#fff;border-radius:4px;box-shadow:0 10px 26px rgba(23,19,32,.18);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:block;padding:7px 16px;font-size:11.5px;color:var(--ink);transition:.2s}
+.dropdown a:hover{background:var(--tint);color:var(--rose)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;background:url('images/image-92171fc1.jpg') center 32%/cover no-repeat;padding:120px 0 90px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,19,32,.62),rgba(23,19,32,.5) 60%,rgba(23,19,32,.7))}
+.hero-content{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px}
+.hero h1{font-family:var(--sans);font-weight:600;font-size:40px;line-height:1.3;letter-spacing:.6px;color:#fff;text-transform:uppercase;margin-bottom:16px}
+.hero p{font-size:13.5px;color:rgba(255,255,255,.9);max-width:600px;margin:0 auto 26px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 26px;border-radius:4px;font-size:12px;font-weight:500;letter-spacing:.3px;transition:.3s;cursor:pointer;border:1px solid transparent;font-family:var(--sans)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--tint);color:var(--rose-dark)}
+.btn-solid{background:var(--rose);color:#fff}
+.btn-solid:hover{background:var(--rose-dark)}
+.btn-outline{background:transparent;color:var(--rose);border-color:var(--rose-light)}
+.btn-outline:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+
+/* ============ SECTION SHELL ============ */
+.section{padding:78px 0}
+.section-tint{background:var(--tint)}
+.section-title{font-family:var(--sans);font-weight:600;font-size:29px;color:var(--ink);text-align:center;text-transform:capitalize;letter-spacing:.2px;line-height:1.3}
+.section-title::after{content:"";display:block;width:46px;height:2px;background:var(--rose);margin:12px auto 0}
+.section-title.left{text-align:left}
+.section-title.left::after{margin:12px 0 0}
+.section-sub{text-align:center;font-size:13px;margin-top:16px;color:var(--muted)}
+.cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+
+/* ============ FEATURE CARDS (about) ============ */
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 24px;text-align:center;transition:background .3s,border-color .3s}
+.card:hover{background:var(--tint);border-color:var(--rose-light)}
+.card-icon{color:var(--rose);margin-bottom:14px;display:flex;justify-content:center}
+.card-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+.card h3{font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.4}
+.card p{font-size:12.5px;margin:10px 0 14px;line-height:1.8}
+.read-more{font-size:11.5px;font-weight:500;color:var(--rose);transition:.2s}
+.read-more:hover{color:var(--rose-dark);text-decoration:underline}
+
+/* ============ PORTFOLIO GRID ============ */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
+.work{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:16/10;background:var(--ink)}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.work:hover img{transform:scale(1.07)}
+.work-overlay{position:absolute;inset:0;background:rgba(23,19,32,.6);opacity:0;transition:opacity .35s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.work:hover .work-overlay{opacity:1}
+.work-label{font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.work h3{font-size:15px;font-weight:500;color:#fff;margin:2px 0 12px}
+.work-actions{display:flex;gap:8px}
+.work-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color:#fff;display:flex;align-items:center;justify-content:center;transition:.25s}
+.work-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.work-btn:hover{background:var(--rose);border-color:var(--rose)}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.service{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px 22px;transition:background .3s,border-color .3s}
+.service:hover{background:var(--tint);border-color:var(--rose-light)}
+.service-head{display:flex;gap:11px;align-items:flex-start}
+.service-head svg{width:22px;height:22px;flex:0 0 auto;stroke:var(--rose);fill:none;stroke-width:1.6;margin-top:2px}
+.service h3{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.service p{font-size:12px;margin-top:10px;line-height:1.8}
+
+/* ============ WHY CHOOSE US ============ */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why p.why-lead{font-size:13px;margin:18px 0 24px;line-height:1.9}
+.why-list li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink);margin-bottom:13px;line-height:1.6}
+.why-list svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--rose);fill:none;stroke-width:2.4;margin-top:3px}
+.why-media img{width:100%;height:390px;object-fit:cover;border-radius:4px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.25s;cursor:pointer}
+.dot.is-active{background:var(--rose)}
+
+/* ============ STATS ============ */
+.stats{position:relative;background:url('images/image-c834c395.jpg') center/cover no-repeat;padding:76px 0}
+.stats::before{content:"";position:absolute;inset:0;background:rgba(23,19,32,.78)}
+.stats-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat{display:flex;flex-direction:column;align-items:center;gap:8px}
+.stat svg{width:26px;height:26px;stroke:var(--rose-light);fill:none;stroke-width:1.5;margin-bottom:4px}
+.stat-number{font-size:32px;font-weight:600;color:#fff;line-height:1.1}
+.stat-label{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+
+/* ============ PRICING ============ */
+.price-note{text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:6px;text-align:center;padding:26px 22px 28px;transition:background .3s,border-color .3s}
+.price-card:hover{background:var(--tint);border-color:var(--rose-light)}
+.price-label{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink);font-weight:500}
+.price-badge{width:96px;height:96px;border-radius:50%;border:1px solid var(--rose-light);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto 20px;transition:.3s}
+.price-card:hover .price-badge{border-color:var(--rose);background:#fff}
+.price-value{font-size:22px;font-weight:600;color:var(--ink);line-height:1.1}
+.price-cur{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:2px}
+.price-specs{margin-bottom:22px}
+.price-specs li{font-size:11.5px;color:var(--ink);font-weight:500;padding:4px 0;text-align:center}
+.price-specs span{font-weight:400;color:var(--muted)}
+.price-specs b{font-weight:500;margin-left:5px}
+
+/* ============ FOUNDERS BAND ============ */
+.banner{position:relative;background:url('images/image-1f6f7294.jpg') center/cover no-repeat;padding:86px 0}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,19,32,.82),rgba(23,19,32,.7))}
+.banner-inner{position:relative;z-index:1;display:flex;justify-content:center;gap:80px;text-align:center;flex-wrap:wrap}
+.banner-member{max-width:330px}
+.banner-avatar{width:92px;height:92px;border-radius:50%;overflow:hidden;margin:0 auto 14px;border:3px solid rgba(255,255,255,.45)}
+.banner-avatar img{width:100%;height:100%;object-fit:cover}
+.banner-member h3{font-size:17px;font-weight:600;color:#fff}
+.banner-role{display:block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose-light);margin:4px 0 10px}
+.banner-member p{font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.8}
+
+/* ============ TEAM ============ */
+.team-card{background:#f2ebe7;border-radius:6px;padding:16px 16px 22px;text-align:center;transition:background .3s}
+.team-card:hover{background:var(--tint)}
+.team-photo{position:relative;margin-bottom:14px}
+.team-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border:6px solid #fff;border-radius:3px}
+.team-social{position:absolute;right:8px;top:12px;display:flex;flex-direction:column;gap:7px;opacity:0;transform:translateX(6px);transition:.3s}
+.team-card:hover .team-social{opacity:1;transform:translateX(0)}
+.team-social span{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--rose);display:flex;align-items:center;justify-content:center;transition:.25s}
+.team-social svg{width:11px;height:11px;fill:currentColor;stroke:none}
+.team-social span:hover{background:var(--rose);color:#fff}
+.team-card h3{font-size:15.5px;font-weight:600;color:var(--ink)}
+.team-card .role{display:block;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--rose);margin:4px 0 10px}
+.team-card p{font-size:11.5px;line-height:1.8}
+
+/* ============ NEWS ============ */
+.news-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:background .3s,border-color .3s}
+.news-card:hover{background:var(--tint);border-color:var(--rose-light)}
+.news-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.news-body{padding:18px 20px 22px;text-align:center}
+.news-meta{display:flex;justify-content:center;gap:10px;font-size:10.5px;color:var(--muted);margin-bottom:10px}
+.news-meta span{display:flex;align-items:center;gap:4px}
+.news-meta svg{width:11px;height:11px;stroke:var(--rose);fill:none;stroke-width:1.8}
+.news-card h3{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.news-card p{font-size:11.5px;margin:9px 0 12px;line-height:1.8}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--tint);padding:62px 0 28px;text-align:center}
+.footer-brand{font-size:18px;font-weight:600;color:var(--ink)}
+.footer-brand span{font-weight:300;color:var(--muted)}
+.footer-tag{font-size:12px;margin-top:6px}
+.socials{display:flex;justify-content:center;gap:10px;margin:20px 0 30px}
+.socials span{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;transition:.25s}
+.socials svg{width:14px;height:14px;fill:currentColor}
+.socials span:hover{background:var(--rose-dark);transform:translateY(-2px)}
+.contact-form{max-width:640px;margin:0 auto;text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;padding:10px 12px;font-family:var(--sans);font-size:12px;color:var(--ink);outline:none;transition:.25s;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(168,70,92,.12)}
+.form-submit{margin-top:6px}
+.copy{font-size:10.5px;margin-top:34px;color:var(--muted)}
+
+/* ============ SMALL SCREENS (the course checks on a laptop) ============ */
+@media (max-width:900px){
+  .nav-links{gap:14px}
+  .nav-search{width:150px}
+  .cards-row,.services-grid,.work-grid{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr;gap:34px}
+  .stats-row{grid-template-columns:1fr 1fr;gap:34px}
+  .hero h1{font-size:32px}
+}
+@media (max-width:620px){
+  .nav-search,.brand span{display:none}
+  .cards-row,.services-grid,.work-grid,.form-row{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-
-  <!-- The phone menu lives in this checkbox. The burger in the bar is a
-       label for it, and so is the dim layer at the bottom of the page, so
-       the menu opens and closes with no script at all. On wide screens
-       the box is hidden, because the menu is already open there. -->
-  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu" />
-
-  <!-- The loading curtain: it lifts by itself, no script -->
-  <div class="preloader" aria-hidden="true">Nouri <em>Photography</em></div>
-
-  <!-- ============================================================
-       1. NAVBAR (fixed menu at the top, same as the template)
-       ============================================================ -->
-  <header class="navbar">
-    <div class="container nav-inner">
-
-      <!-- The brand on the far right -->
-      <div class="nav-right">
-        <a href="#home" class="logo">Nouri <span>Photography</span></a>
-      </div>
-
-      <!-- Menu links (eight of them; contact is the last one and jumps
-           to the contact block in the footer) -->
-      <!-- Menu button for phones: it opens the same list below the bar.
-           It is a label for the checkbox at the top of the page, so it
-           needs no script. Hidden on wider screens (see the mobile
-           styles). -->
-      <label class="nav-burger" for="menu-toggle" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </label>
-
-      <nav>
-        <ul class="nav-links" id="site-menu">
-          <li><a href="#home" aria-current="page">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#prices">Prices</a></li>
-          <li><a href="#team">Team</a></li>
-
-          <!-- Blog carries three sub-links, the way the template's Blog
-               item does. Hover opens it with a mouse, focus opens it for
-               the keyboard, and on a phone the three sit open inside the
-               menu. No script. -->
-          <li class="has-dropdown">
-            <a href="#blog" class="dropdown-toggle" aria-haspopup="true">Blog</a>
-            <ul class="dropdown">
-              <li><a href="#blog">Wedding stories</a></li>
-              <li><a href="#blog">Behind the scenes</a></li>
-              <li><a href="#blog">Tips before the shoot</a></li>
-            </ul>
-          </li>
-
-          <li><a href="#contact">Contact Us</a></li>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">Nouri <span>Photography</span></a>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="text" placeholder="Search..." aria-label="Search" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#team">Team</a></li>
+      <li class="has-dropdown">
+        <a href="#blog">Blog</a>
+        <ul class="dropdown">
+          <li><a href="#blog">Wedding stories</a></li>
+          <li><a href="#blog">Behind the scenes</a></li>
+          <li><a href="#blog">Tips before the shoot</a></li>
         </ul>
-      </nav>
-      <!-- Search box: it is decoration only, no JavaScript -->
-      <div class="nav-search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" />
-        </svg>
-        <input type="text" placeholder="Search..." aria-label="Search" />
-      </div>
+      </li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </div>
+</header>
 
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>we capture your best moments</h1>
+    <p>Weddings, portraits and events in Cairo, told through photographs that keep the feeling of the day.</p>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn btn-light">view our work</a>
+      <a href="#contact" class="btn btn-solid">book a session!</a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- ============================================================
-       2. HERO (full screen photo with the big headline)
-       ============================================================ -->
-  <section class="hero" id="home">
-    <div class="hero-overlay">
-      <div class="container hero-content">
-        <h1>we capture your <em>best</em> moments</h1>
-        <p>Weddings, portraits and events in Cairo, told through photographs that keep the feeling of the day.</p>
-        <div class="hero-buttons">
-          <a href="#portfolio" class="btn btn-outline">view our work</a>
-          <a href="#contact" class="btn btn-outline">book a session!</a>
-        </div>
-      </div>
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title">our photography</h2>
+    <p class="section-sub">Three ways we can tell your story.</p>
+    <div class="cards-row">
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><circle cx="12" cy="14" r="4"/><path d="M8 7l1.5-3h5L16 7"/></svg></div>
+        <h3>Wedding days</h3>
+        <p>Two photographers following the whole day, from the first cup of tea to the last dance, so nothing important is missed.</p>
+        <a href="#portfolio" class="read-more">Read more..</a>
+      </article>
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h3>Portraits</h3>
+        <p>Quiet sessions in natural light for engagements, graduations and family photos, with gentle direction so you look like yourself.</p>
+        <a href="#portfolio" class="read-more">Read more..</a>
+      </article>
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M3 21h18"/></svg></div>
+        <h3>Events</h3>
+        <p>Engagements, henna nights and corporate evenings, photographed discreetly so the room forgets the camera is there.</p>
+        <a href="#portfolio" class="read-more">Read more..</a>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================================================
-       3. THREE CARDS (the template's "Our Chocolate" row)
-       ============================================================ -->
-  <section class="section" id="about">
-    <div class="container">
-      <p class="eyebrow">our studio</p>
-      <h2 class="section-title">our <span>photography</span></h2>
-      <p class="section-subtitle">Three ways we can tell your story.</p>
-
-      <div class="cards-row">
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <rect x="2" y="7" width="20" height="14" rx="3" />
-              <circle cx="12" cy="14" r="4" />
-              <path d="M8 7l1.5-3h5L16 7" />
-            </svg>
-          </div>
-          <h3>Wedding days</h3>
-          <p>Two photographers following the whole day, from the first cup of tea to the last dance, so nothing important is missed.</p>
-          <a href="#portfolio" class="read-more">Read more..</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
-            </svg>
-          </div>
-          <h3>Portraits</h3>
-          <p>Quiet sessions in natural light for engagements, graduations and family photos, with gentle direction so you look like yourself.</p>
-          <a href="#portfolio" class="read-more">Read more..</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M12 3v18M5 8l7-5 7 5" />
-              <path d="M3 21h18" />
-            </svg>
-          </div>
-          <h3>Events</h3>
-          <p>Engagements, henna nights and corporate evenings, photographed discreetly so the room forgets the camera is there.</p>
-          <a href="#portfolio" class="read-more">Read more..</a>
-        </article>
-
-      </div>
+<section class="section section-tint" id="portfolio">
+  <div class="container">
+    <h2 class="section-title">our feature</h2>
+    <div class="work-grid">
+      <a class="work" href="#portfolio"><img src="images/image-3a45fb6a.jpg" alt="Wedding couple in front of a museum" /><div class="work-overlay"><span class="work-label">category</span><h3>Wedding</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-0e928673.jpg" alt="Bride and groom sitting together outdoors" /><div class="work-overlay"><span class="work-label">category</span><h3>Engagement</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-c570b61f.jpg" alt="Bride and groom walking away, black and white photo" /><div class="work-overlay"><span class="work-label">category</span><h3>Ceremony</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-e7559820.jpg" alt="Close-up of the bride's earring and headpiece" /><div class="work-overlay"><span class="work-label">category</span><h3>Details</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-5dd6de0e.jpg" alt="Bride and groom under a stone archway" /><div class="work-overlay"><span class="work-label">category</span><h3>Venues</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-35be380d.jpg" alt="Bride and groom hugging and smiling" /><div class="work-overlay"><span class="work-label">category</span><h3>Portraits</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-52fccce6.jpg" alt="Wedding couple in front of a green door" /><div class="work-overlay"><span class="work-label">category</span><h3>Street</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-c834c395.jpg" alt="Bride and groom backlit by the sunset" /><div class="work-overlay"><span class="work-label">category</span><h3>Golden hour</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
+      <a class="work" href="#portfolio"><img src="images/image-6fcbc8aa.jpg" alt="Bride and groom at a wooden doorway" /><div class="work-overlay"><span class="work-label">category</span><h3>Family</h3><div class="work-actions"><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z"/></svg></span><span class="work-btn"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div></div></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================================================
-       4. OUR FEATURE (image grid with the hover overlay)
-       ============================================================ -->
-  <section class="section section-grey" id="portfolio">
-    <div class="container">
-      <div class="title-pill">
-        <h2>our feature</h2>
-      </div>
-
-      <div class="feature-grid">
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-1" aria-label="Open this photo larger">
-            <img src="images/image-3a45fb6a.jpg" alt="Wedding couple in front of a museum" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Wedding</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-1">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-3a45fb6a.jpg" alt="Wedding couple in front of a museum" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-2" aria-label="Open this photo larger">
-            <img src="images/image-0e928673.jpg" alt="Bride and groom sitting together outdoors" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Engagement</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-2">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-0e928673.jpg" alt="Bride and groom sitting together outdoors" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-3" aria-label="Open this photo larger">
-            <img src="images/image-c570b61f.jpg" alt="Bride and groom walking away, black and white photo" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Ceremony</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-3">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-c570b61f.jpg" alt="Bride and groom walking away, black and white photo" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-4" aria-label="Open this photo larger">
-            <img src="images/image-e7559820.jpg" alt="Close-up of the bride's earring and headpiece" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Details</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-4">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-e7559820.jpg" alt="Close-up of the bride's earring and headpiece" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-5" aria-label="Open this photo larger">
-            <img src="images/image-5dd6de0e.jpg" alt="Bride and groom under a stone archway" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Venues</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-5">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-5dd6de0e.jpg" alt="Bride and groom under a stone archway" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-6" aria-label="Open this photo larger">
-            <img src="images/image-35be380d.jpg" alt="Bride and groom hugging and smiling" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Portraits</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-6">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-35be380d.jpg" alt="Bride and groom hugging and smiling" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-7" aria-label="Open this photo larger">
-            <img src="images/image-52fccce6.jpg" alt="Wedding couple in front of a green door" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Street</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-7">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-52fccce6.jpg" alt="Wedding couple in front of a green door" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-8" aria-label="Open this photo larger">
-            <img src="images/image-c834c395.jpg" alt="Bride and groom backlit by the sunset" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Golden hour</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-8">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-c834c395.jpg" alt="Bride and groom backlit by the sunset" />
-          </div>
-        </div>
-
-        <div class="feature-tile">
-          <a class="tile-open" href="#shot-9" aria-label="Open this photo larger">
-            <img src="images/image-6fcbc8aa.jpg" alt="Bride and groom at a wooden doorway" />
-            <div class="tile-overlay">
-              <span class="tile-label">category</span>
-              <h3>Family</h3>
-              <div class="tile-actions">
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.4 12 20 12 20z" /></svg>
-                </span>
-                <span class="tile-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-          <div class="lightbox" id="shot-9">
-            <a class="lightbox-scrim" href="#closed" tabindex="-1" aria-hidden="true"></a>
-            <a class="lightbox-close" href="#closed" aria-label="Close this photo">&times;</a>
-            <img src="images/image-6fcbc8aa.jpg" alt="Bride and groom at a wooden doorway" />
-          </div>
-        </div>
-
-      </div>
+</html>
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section-title">what we offer</h2>
+    <p class="section-sub">Everything you need from the first call to the finished album.</p>
+    <div class="services-grid">
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><circle cx="12" cy="14" r="4"/><path d="M8 7l1.5-3h5L16 7"/></svg><h3>Wedding day coverage</h3></div>
+        <p>Ten hours, two photographers, and a plan made with you before the day so the timeline never gets in the way.</p>
+      </article>
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><h3>Engagement sessions</h3></div>
+        <p>An hour together somewhere you like, with soft direction and no stiff poses, ready before the wedding invitations go out.</p>
+      </article>
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg><h3>Photo editing</h3></div>
+        <p>Colour and skin tones brought back to life by hand, one photo at a time, never run through a single preset.</p>
+      </article>
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M3 21h18"/></svg><h3>Event photography</h3></div>
+        <p>Henna nights, birthdays and company evenings, photographed quietly so the room forgets the camera is there.</p>
+      </article>
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><path d="M4 5h9l7 7v7H4z"/><path d="M13 5v7h7"/></svg><h3>Album design</h3></div>
+        <p>A printed album laid out by us, page by page, so the day can be held in your hands instead of a phone gallery.</p>
+      </article>
+      <article class="service">
+        <div class="service-head"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3>Fast delivery</h3></div>
+        <p>A small preview within three days and the full gallery within three weeks, both easy to download and share.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================================================
-       5. WHAT WE OFFER (six outlined cards)
-       ============================================================ -->
-  <section class="section" id="services">
-    <div class="container">
-      <p class="eyebrow">services</p>
-      <h2 class="section-title">what we offer</h2>
-      <p class="section-subtitle">Everything you need from the first call to the finished album.</p>
-
-      <div class="services-grid">
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="14" rx="3" /><circle cx="12" cy="14" r="4" /><path d="M8 7l1.5-3h5L16 7" /></svg>
-          </div>
-          <h3>Wedding day coverage</h3>
-          <p>Ten hours, two photographers, and a plan made with you before the day so the timeline never gets in the way.</p>
-        </article>
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
-          </div>
-          <h3>Engagement sessions</h3>
-          <p>An hour together somewhere you like, with soft direction and no stiff poses, ready before the wedding invitations go out.</p>
-        </article>
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1 10-10a2.8 2.8 0 10-4-4L4 15z" /><path d="M14 5l5 5" /></svg>
-          </div>
-          <h3>Photo editing</h3>
-          <p>Colour and skin tones brought back to life by hand, one photo at a time, never run through a single preset.</p>
-        </article>
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8l7-5 7 5" /><path d="M3 21h18" /></svg>
-          </div>
-          <h3>Event photography</h3>
-          <p>Henna nights, birthdays and company evenings, photographed quietly so the room forgets the camera is there.</p>
-        </article>
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v14H4zM13 5h7v14h-7z" /></svg>
-          </div>
-          <h3>Album design</h3>
-          <p>A printed album laid out by us, page by page, so the day can be held in your hands instead of a phone gallery.</p>
-        </article>
-
-        <article class="service-box">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-          </div>
-          <h3>Fast delivery</h3>
-          <p>A small preview within three days and the full gallery within three weeks, both easy to download and share.</p>
-        </article>
-
-      </div>
+<section class="section section-tint" id="why">
+  <div class="container why">
+    <div>
+      <h2 class="section-title left">why choose us</h2>
+      <p class="why-lead">We are a small studio, so the person who answers your message is the person standing in the room with you on the day.</p>
+      <ul class="why-list">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Twelve years photographing weddings across Cairo</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Two photographers on every full day booking</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Every photo edited by hand, never by a preset</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>A written plan for the day, agreed two weeks before</li>
+      </ul>
     </div>
-  </section>
+    <div class="why-media">
+      <img src="images/image-5dd6de0e.jpg" alt="Bride and groom under a stone archway" />
+      <div class="dots"><span class="dot is-active"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ============================================================
-       6. WHY CHOOSE US (text + checklist on the left, photo + dots on the right)
-       ============================================================ -->
-  <section class="section section-grey" id="why">
-    <div class="container why-inner">
+<section class="stats">
+  <div class="container stats-row">
+    <div class="stat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 20c0-2.2 1-3.7 2.6-4.3"/></svg><span class="stat-number">320</span><span class="stat-label">happy clients</span></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 5H5v2a3 3 0 003 3M16 5h3v2a3 3 0 01-3 3M12 13v4M9 20h6"/></svg><span class="stat-number">180</span><span class="stat-label">weddings photographed</span></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/></svg><span class="stat-number">12</span><span class="stat-label">years in cairo</span></div>
+    <div class="stat"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3.4"/><path d="M4 9h16"/></svg><span class="stat-number">90k</span><span class="stat-label">photos delivered</span></div>
+  </div>
+</section>
 
-      <div class="why-text">
-        <p class="eyebrow left">the studio</p>
-        <h2 class="section-title left">why choose us</h2>
-        <p>We are a small studio, so the person who answers your message is the person standing in the room with you on the day.</p>
-        <ul class="why-list">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" /></svg>
-            Twelve years photographing weddings across Cairo
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" /></svg>
-            Two photographers on every full day booking
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" /></svg>
-            Every photo edited by hand, never by a preset
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" /></svg>
-            A written plan for the day, agreed two weeks before
-          </li>
+<section class="section" id="prices">
+  <div class="container">
+    <h2 class="section-title">pricing table</h2>
+    <p class="section-sub">Clear prices, no surprises at the end.</p>
+    <p class="price-note">All prices are in US dollars (USD).</p>
+    <div class="cards-row">
+      <article class="price-card">
+        <span class="price-label">Half day</span>
+        <div class="price-badge"><span class="price-value">$450</span><span class="price-cur">USD</span></div>
+        <ul class="price-specs">
+          <li><span>Duration</span><b>4 hours</b></li>
+          <li><span>Photographers</span><b>1</b></li>
+          <li><span>Edited photos</span><b>120</b></li>
+          <li><span>Delivery</span><b>2 weeks</b></li>
         </ul>
-      </div>
+        <a href="#contact" class="btn btn-outline">purchase now</a>
+      </article>
+      <article class="price-card">
+        <span class="price-label">Full day</span>
+        <div class="price-badge"><span class="price-value">$850</span><span class="price-cur">USD</span></div>
+        <ul class="price-specs">
+          <li><span>Duration</span><b>10 hours</b></li>
+          <li><span>Photographers</span><b>2</b></li>
+          <li><span>Edited photos</span><b>400</b></li>
+          <li><span>Delivery</span><b>3 weeks</b></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">purchase now</a>
+      </article>
+      <article class="price-card">
+        <span class="price-label">Wedding album</span>
+        <div class="price-badge"><span class="price-value">$1,200</span><span class="price-cur">USD</span></div>
+        <ul class="price-specs">
+          <li><span>Duration</span><b>full day</b></li>
+          <li><span>Photographers</span><b>2</b></li>
+          <li><span>Edited photos</span><b>500</b></li>
+          <li><span>Delivery</span><b>6 weeks</b></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">purchase now</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="why-media">
-        <!-- One fixed photo with a row of dots underneath, as in the
-             template: hovering a dot only changes its colour, the photo
-             itself never swaps. No radio inputs, no JavaScript. -->
-        <div class="why-slider">
-          <div class="why-image">
-            <figure class="why-slide">
-              <img src="images/image-1f6f7294.jpg" alt="Wedding couple dancing in the street" />
-            </figure>
-          </div>
+<section class="banner">
+  <div class="container banner-inner">
+    <div class="banner-member">
+      <div class="banner-avatar"><img src="images/team-nouran.jpg" alt="Nouran Elsaeed" /></div>
+      <h3>Nouran Elsaeed</h3>
+      <span class="banner-role">Founder &amp; Lead Photographer</span>
+      <p>Ten years behind the camera, and still the one who notices the small things everyone else misses.</p>
+    </div>
+    <div class="banner-member">
+      <div class="banner-avatar"><img src="images/team-eslam.jpg" alt="Eslam El-Daksh" /></div>
+      <h3>Eslam El-Daksh</h3>
+      <span class="banner-role">Second photographer</span>
+      <p>The second pair of eyes on set, catching the angles one camera can't be in two places for.</p>
+    </div>
+  </div>
+</section>
 
-          <div class="dots" aria-hidden="true">
-            <span class="dot is-active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
+<section class="section section-tint" id="team">
+  <div class="container">
+    <h2 class="section-title">our team</h2>
+    <p class="section-sub">The three people behind the camera and the edits.</p>
+    <div class="cards-row">
+      <article class="team-card">
+        <div class="team-photo">
+          <img src="images/team-nouran.jpg" alt="Nouran Elsaeed" />
+          <div class="team-social">
+            <span><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1.4-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.6c0-.4.2-.6.6-.6z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.4a2.9 2.9 0 110-5.8 2.9 2.9 0 010 5.8zM17.3 7.3a1 1 0 11-2 0 1 1 0 012 0zM12 4.8c2.4 0 2.7 0 3.6.05.9.04 1.4.2 1.7.33.4.16.7.35 1 .65.3.3.5.6.65 1 .13.3.29.8.33 1.7.05.9.05 1.2.05 3.6s0 2.7-.05 3.6c-.04.9-.2 1.4-.33 1.7a2.9 2.9 0 01-.65 1 2.9 2.9 0 01-1 .65c-.3.13-.8.29-1.7.33-.9.05-1.2.05-3.6.05s-2.7 0-3.6-.05c-.9-.04-1.4-.2-1.7-.33a2.9 2.9 0 01-1-.65 2.9 2.9 0 01-.65-1c-.13-.3-.29-.8-.33-1.7C4.8 14.7 4.8 14.4 4.8 12s0-2.7.05-3.6c.04-.9.2-1.4.33-1.7.16-.4.35-.7.65-1 .3-.3.6-.5 1-.65.3-.13.8-.29 1.7-.33.9-.05 1.2-.05 3.6-.05z"/></svg></span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       7. NUMBERS STRIP (four figures on the dark band)
-       The four numbers are plain text. The template counts them up as
-       they scroll into view; that needs a script, so they stay still.
-       ============================================================ -->
-  <section class="stats">
-    <div class="container stats-row">
-
-      <div class="stat stat-1">
-        <span class="stat-number">320</span>
-        <span class="stat-label">happy clients</span>
-      </div>
-
-      <div class="stat stat-2">
-        <span class="stat-number">180</span>
-        <span class="stat-label">weddings photographed</span>
-      </div>
-
-      <div class="stat stat-3">
-        <span class="stat-number">12</span>
-        <span class="stat-label">years in cairo</span>
-      </div>
-
-      <div class="stat stat-4">
-        <span class="stat-number">90k</span>
-        <span class="stat-label">photos delivered</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       8. PRICING TABLE (three cards)
-       ============================================================ -->
-  <section class="section" id="prices">
-    <div class="container">
-      <p class="eyebrow">prices</p>
-      <h2 class="section-title">pricing table</h2>
-      <p class="section-subtitle">Clear prices, no surprises at the end.</p>
-      <p class="price-currency">All prices are in US dollars (USD).</p>
-
-      <div class="cards-row">
-
-        <article class="price-card">
-          <h3>Half day</h3>
-          <div class="price">$450<span>USD</span></div>
-          <ul class="price-specs">
-            <li><span>Duration</span><b>4 hours</b></li>
-            <li><span>Photographers</span><b>1</b></li>
-            <li><span>Edited photos</span><b>120</b></li>
-            <li><span>Delivery</span><b>2 weeks</b></li>
-          </ul>
-          <a href="#contact" class="btn btn-outline">purchase now</a>
-        </article>
-
-        <article class="price-card">
-          <h3>Full day</h3>
-          <div class="price">$850<span>USD</span></div>
-          <ul class="price-specs">
-            <li><span>Duration</span><b>10 hours</b></li>
-            <li><span>Photographers</span><b>2</b></li>
-            <li><span>Edited photos</span><b>400</b></li>
-            <li><span>Delivery</span><b>3 weeks</b></li>
-          </ul>
-          <a href="#contact" class="btn btn-outline">purchase now</a>
-        </article>
-
-        <article class="price-card">
-          <h3>Wedding album</h3>
-          <div class="price">$1,200<span>USD</span></div>
-          <ul class="price-specs">
-            <li><span>Duration</span><b>full day</b></li>
-            <li><span>Photographers</span><b>2</b></li>
-            <li><span>Edited photos</span><b>500</b></li>
-            <li><span>Delivery</span><b>6 weeks</b></li>
-          </ul>
-          <a href="#contact" class="btn btn-outline">purchase now</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       9. TEAM BANNER (wide rounded photo with two members on it)
-       ============================================================ -->
-  <section class="team-banner">
-    <!-- The photograph behind the band. It used to drift a little as the
-         page scrolled; that needs a script, so it now stays still. The
-         two veils keep the words readable. -->
-    <div class="banner-bg" aria-hidden="true"></div>
-    <div class="banner-veil" aria-hidden="true"></div>
-
-    <div class="container banner-inner">
-
-      <div class="banner-member">
-        <div class="banner-avatar" aria-hidden="true"><img src="images/team-nouran.jpg" alt=""></div>
         <h3>Nouran Elsaeed</h3>
-        <span class="banner-role">Founder &amp; Lead Photographer</span>
-        <!-- Her words, 9 December 2026 -->
-        <p>Ten years behind the camera, and still the one who notices the small things everyone else misses.</p>
-      </div>
-
-      <div class="banner-member">
-        <div class="banner-avatar" aria-hidden="true"><img src="images/team-eslam.jpg" alt=""></div>
+        <span class="role">Founder &amp; Lead Photographer</span>
+        <p>Shoots the whole day herself, from the first cup of tea to the last dance, and edits every frame by hand.</p>
+      </article>
+      <article class="team-card">
+        <div class="team-photo">
+          <img src="images/team-eslam.jpg" alt="Eslam El-Daksh" />
+          <div class="team-social">
+            <span><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1.4-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.6c0-.4.2-.6.6-.6z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.4a2.9 2.9 0 110-5.8 2.9 2.9 0 010 5.8zM17.3 7.3a1 1 0 11-2 0 1 1 0 012 0zM12 4.8c2.4 0 2.7 0 3.6.05.9.04 1.4.2 1.7.33.4.16.7.35 1 .65.3.3.5.6.65 1 .13.3.29.8.33 1.7.05.9.05 1.2.05 3.6s0 2.7-.05 3.6c-.04.9-.2 1.4-.33 1.7a2.9 2.9 0 01-.65 1 2.9 2.9 0 01-1 .65c-.3.13-.8.29-1.7.33-.9.05-1.2.05-3.6.05s-2.7 0-3.6-.05c-.9-.04-1.4-.2-1.7-.33a2.9 2.9 0 01-1-.65 2.9 2.9 0 01-.65-1c-.13-.3-.29-.8-.33-1.7C4.8 14.7 4.8 14.4 4.8 12s0-2.7.05-3.6c.04-.9.2-1.4.33-1.7.16-.4.35-.7.65-1 .3-.3.6-.5 1-.65.3-.13.8-.29 1.7-.33.9-.05 1.2-.05 3.6-.05z"/></svg></span>
+          </div>
+        </div>
         <h3>Eslam El-Daksh</h3>
-        <span class="banner-role">Second photographer</span>
-        <!-- Her words, 9 December 2026 -->
-        <p>The second pair of eyes on set, catching the angles one camera can't be in two places for.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       10. OUR TEAM (three portraits)
-       ============================================================ -->
-  <section class="section section-grey" id="team">
-    <div class="container">
-      <p class="eyebrow">the team</p>
-      <h2 class="section-title">our team</h2>
-      <p class="section-subtitle">The three people behind the camera and the edits.</p>
-
-      <div class="cards-row">
-
-        <article class="team-card">
-          <div class="team-photo">
-            <div class="team-avatar team-avatar-photo" aria-hidden="true"><img src="images/team-nouran.jpg" alt=""></div>
-            <div class="team-social">
-              <span class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.4 1.4-1.4H17V5.1C16.6 5 15.6 5 14.6 5 12.5 5 11 6.2 11 8.8V11H8.5v3H11v7z" /></svg></span>
-              <span class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r="1" fill="currentColor" /></svg></span>
-            </div>
-          </div>
-          <h3>Nouran Elsaeed</h3>
-          <span>Founder &amp; Lead Photographer</span>
-          <p class="team-bio">Shoots the whole day herself, from the first cup of tea to the last dance, and edits every frame by hand.</p>
-        </article>
-
-        <article class="team-card">
-          <div class="team-photo">
-            <div class="team-avatar team-avatar-photo" aria-hidden="true"><img src="images/team-eslam.jpg" alt=""></div>
-            <div class="team-social">
-              <span class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.4 1.4-1.4H17V5.1C16.6 5 15.6 5 14.6 5 12.5 5 11 6.2 11 8.8V11H8.5v3H11v7z" /></svg></span>
-              <span class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r="1" fill="currentColor" /></svg></span>
-            </div>
-          </div>
-          <h3>Eslam El-Daksh</h3>
-          <span>Second photographer</span>
-          <p class="team-bio">Covers what the main camera misses: the family, the reactions, the quiet in between.</p>
-        </article>
-
-        <article class="team-card">
-          <div class="team-photo">
-            <div class="team-avatar team-avatar-photo" aria-hidden="true"><img src="images/team-rokia.jpg" alt=""></div>
-            <div class="team-social">
-              <span class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.4 1.4-1.4H17V5.1C16.6 5 15.6 5 14.6 5 12.5 5 11 6.2 11 8.8V11H8.5v3H11v7z" /></svg></span>
-              <span class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r="1" fill="currentColor" /></svg></span>
-            </div>
-          </div>
-          <h3>Rokia Selim</h3>
-          <span>Photo editor</span>
-          <p class="team-bio">Handles colour and retouching, so skin stays skin and the day looks the way it felt.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       11. RECENT NEWS (three cards)
-       ============================================================ -->
-  <section class="section" id="blog">
-    <div class="container">
-      <p class="eyebrow">journal</p>
-      <h2 class="section-title">recent news</h2>
-      <p class="section-subtitle">Small notes from the last few weeks.</p>
-
-      <div class="cards-row">
-
-        <article class="news-card">
-          <img src="images/image-06418c06.jpg" alt="Wedding couple portrait session" />
-          <div class="news-body">
-            <div class="news-meta">
-              <span>Nouran</span>
-              <span>20 nov</span>
-              <span>85 views</span>
-            </div>
-            <h3>How we plan a wedding timeline</h3>
-            <p>A good timeline is the quiet reason a wedding day feels calm. Here is the one we send to every couple.</p>
-            <a href="#blog" class="read-more">read more</a>
-          </div>
-        </article>
-
-        <article class="news-card">
-          <img src="images/image-9f011a08.jpg" alt="Bride and groom walking up the stairs at a Cairo wedding" />
-          <div class="news-body">
-            <div class="news-meta">
-              <span>Eslam</span>
-              <span>12 nov</span>
-              <span>61 views</span>
-            </div>
-            <h3>Shooting a wedding in low light</h3>
-            <p>Cairo ballrooms are dark, and flash can flatten a room. These are the settings we reach for instead.</p>
-            <a href="#blog" class="read-more">read more</a>
-          </div>
-        </article>
-
-        <article class="news-card">
-          <img src="images/image-759f11bf.jpg" alt="Wedding couple in a garden before their photo session" />
-          <div class="news-body">
-            <div class="news-meta">
-              <span>Rokia</span>
-              <span>3 nov</span>
-              <span>94 views</span>
-            </div>
-            <h3>What happens after the shoot</h3>
-            <p>From the first backup to the printed album: the three weeks between your day and your gallery.</p>
-            <a href="#blog" class="read-more">read more</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       12. FOOTER (brand, social links and the contact form)
-       ============================================================ -->
-  <footer class="footer" id="contact">
-    <div class="container footer-inner">
-
-      <!-- Two columns: the brand and its social links on one side,
-           the contact form on the other. On a phone they stack. -->
-      <div class="footer-top">
-
-        <div class="footer-brand">
-          <p class="footer-logo">Nouri <span>Photography</span></p>
-          <p class="footer-text">Capturing moments, creating memories. Cairo, Egypt.</p>
-
-          <!-- Social icons: replace # with your real page links -->
-          <div class="social-links">
-
-            <span class="social-link" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.4 1.4-1.4H17V5.1C16.6 5 15.6 5 14.6 5 12.5 5 11 6.2 11 8.8V11H8.5v3H11v7z" /></svg>
-            </span>
-
-            <span class="social-link" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6.5" width="19" height="11" rx="3.5" /><path d="M11 9.8l4 2.2-4 2.2z" fill="currentColor" stroke="none" /></svg>
-            </span>
-
-            <span class="social-link" aria-label="X">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19" /></svg>
-            </span>
-
-            <span class="social-link" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r="1" fill="currentColor" /></svg>
-            </span>
-
-            <span class="social-link" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.5 11v5.5M8.5 8v.01M12.5 16.5V13a2 2 0 014 0v3.5" /></svg>
-            </span>
-
-            <span class="social-link" aria-label="Google">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 10-3 6.2" /><path d="M20 12h-7" /></svg>
-            </span>
-
+        <span class="role">Second photographer</span>
+        <p>Covers what the main camera misses: the family, the reactions, the quiet in between.</p>
+      </article>
+      <article class="team-card">
+        <div class="team-photo">
+          <img src="images/team-rokia.jpg" alt="Rokia Selim" />
+          <div class="team-social">
+            <span><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1.4-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.6c0-.4.2-.6.6-.6z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.4a2.9 2.9 0 110-5.8 2.9 2.9 0 010 5.8zM17.3 7.3a1 1 0 11-2 0 1 1 0 012 0zM12 4.8c2.4 0 2.7 0 3.6.05.9.04 1.4.2 1.7.33.4.16.7.35 1 .65.3.3.5.6.65 1 .13.3.29.8.33 1.7.05.9.05 1.2.05 3.6s0 2.7-.05 3.6c-.04.9-.2 1.4-.33 1.7a2.9 2.9 0 01-.65 1 2.9 2.9 0 01-1 .65c-.3.13-.8.29-1.7.33-.9.05-1.2.05-3.6.05s-2.7 0-3.6-.05c-.9-.04-1.4-.2-1.7-.33a2.9 2.9 0 01-1-.65 2.9 2.9 0 01-.65-1c-.13-.3-.29-.8-.33-1.7C4.8 14.7 4.8 14.4 4.8 12s0-2.7.05-3.6c.04-.9.2-1.4.33-1.7.16-.4.35-.7.65-1 .3-.3.6-.5 1-.65.3-.13.8-.29 1.7-.33.9-.05 1.2-.05 3.6-.05z"/></svg></span>
           </div>
         </div>
-
-        <!-- Contact form. It is plain HTML: the browser checks the
-             required fields by itself, no JavaScript needed.
-             TO MAKE IT SEND: add an action attribute to the form tag
-             below, holding the address your form service gives you
-             (Formspree, Google Forms, your host). Until then it just
-             reloads the page. -->
-        <!-- Note: an action address is the one thing that would make the
-             form talk to another site. Leave it empty and the page stays
-             completely self-contained. -->
-        <div class="footer-contact">
-          <p class="eyebrow left">contact us</p>
-          <h2 class="footer-title">tell us about your day</h2>
-          <p class="footer-note">Send the date and the place, and we will reply with the packages that fit.</p>
-
-          <form class="contact-form">
-            <div class="form-row">
-              <label class="form-field">
-                <span>Your name</span>
-                <input type="text" name="name" placeholder="Nouran Elsaeed" required />
-              </label>
-              <label class="form-field">
-                <span>Email</span>
-                <input type="email" name="email" placeholder="you@example.com" required />
-              </label>
-            </div>
-
-            <label class="form-field">
-              <span>Phone</span>
-              <input type="tel" name="phone" placeholder="+20 10 0000 0000" />
-            </label>
-
-            <label class="form-field">
-              <span>Your message</span>
-              <textarea name="message" rows="4" placeholder="The date, the place and what you have in mind." required></textarea>
-            </label>
-
-            <button type="submit" class="btn btn-primary form-submit">send message</button>
-          </form>
-        </div>
-
-      </div>
-
-      <p class="copy">&copy; 2026 Nouri Photography. All rights reserved.</p>
+        <h3>Rokia Selim</h3>
+        <span class="role">Photo editor</span>
+        <p>Handles colour and retouching, so skin stays skin and the day looks the way it felt.</p>
+      </article>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Back to the top of the page. A plain link: it is always there and
-       it jumps home, with no script. -->
-  <a href="#home" class="back-to-top" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></svg>
-  </a>
+<section class="section" id="blog">
+  <div class="container">
+    <h2 class="section-title">recent news</h2>
+    <p class="section-sub">Small notes from the last few weeks.</p>
+    <div class="cards-row">
+      <article class="news-card">
+        <img src="images/image-06418c06.jpg" alt="Wedding couple portrait session" />
+        <div class="news-body">
+          <div class="news-meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/></svg>Nouran</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>20 nov</span><span><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>85 views</span></div>
+          <h3>How we plan a wedding timeline</h3>
+          <p>A good timeline is the quiet reason a wedding day feels calm. Here is the one we send to every couple.</p>
+          <a href="#blog" class="read-more">read more</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="images/image-9f011a08.jpg" alt="Bride and groom walking up the stairs at a Cairo wedding" />
+        <div class="news-body">
+          <div class="news-meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/></svg>Eslam</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>12 nov</span><span><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>61 views</span></div>
+          <h3>Shooting a wedding in low light</h3>
+          <p>Cairo ballrooms are dark, and flash can flatten a room. These are the settings we reach for instead.</p>
+          <a href="#blog" class="read-more">read more</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="images/image-759f11bf.jpg" alt="Wedding couple in a garden before their photo session" />
+        <div class="news-body">
+          <div class="news-meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/></svg>Rokia</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>3 nov</span><span><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>94 views</span></div>
+          <h3>What happens after the shoot</h3>
+          <p>From the first backup to the printed album: the three weeks between your day and your gallery.</p>
+          <a href="#blog" class="read-more">read more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- Where the lightbox close links point. It is an empty fixed spot, so
-       changing the address to it closes the photo without moving the page
-       at all: a fixed element is always already in view. -->
-  <span id="closed"></span>
-
-  <!-- The dim layer that sits behind the open phone menu. It is a second
-       label for the checkbox at the top of the page, so tapping it
-       closes the menu. -->
-  <label for="menu-toggle" class="menu-scrim" aria-hidden="true"></label>
+<footer class="footer" id="contact">
+  <div class="container">
+    <p class="footer-brand">Nouri <span>Photography</span></p>
+    <p class="footer-tag">Capturing moments, creating memories. Cairo, Egypt.</p>
+    <div class="socials">
+      <span><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1.4-3 3v2H9v3h2v6h3v-6h2.5l.5-3H14V9.6c0-.4.2-.6.6-.6z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M21 7.5c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.8.4-1.6.8-2.5.9a3.8 3.8 0 00-6.5 3.5A10.8 10.8 0 013.6 6.3a3.8 3.8 0 001.2 5.1c-.6 0-1.2-.2-1.7-.5a3.8 3.8 0 003 3.7c-.5.2-1.1.2-1.7.1a3.8 3.8 0 003.5 2.6A7.6 7.6 0 013 18.6a10.8 10.8 0 005.8 1.7c7 0 10.8-5.8 10.8-10.8v-.5c.7-.5 1.4-1.2 1.9-1.9z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15.2V8.8l5.5 3.2z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M6.5 9H3.8v11h2.7zM5.1 7.6a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM20.2 20h-2.7v-5.8c0-1.4-.5-2.3-1.7-2.3-1 0-1.5.6-1.8 1.3-.1.2-.1.6-.1.9V20H11V9h2.7v1.5c.4-.6 1.1-1.6 2.8-1.6 2 0 3.6 1.3 3.6 4.2z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.4a2.9 2.9 0 110-5.8 2.9 2.9 0 010 5.8zM17.3 7.3a1 1 0 11-2 0 1 1 0 012 0zM12 4.8c2.4 0 2.7 0 3.6.05.9.04 1.4.2 1.7.33.4.16.7.35 1 .65.3.3.5.6.65 1 .13.3.29.8.33 1.7.05.9.05 1.2.05 3.6s0 2.7-.05 3.6c-.04.9-.2 1.4-.33 1.7a2.9 2.9 0 01-.65 1 2.9 2.9 0 01-1 .65c-.3.13-.8.29-1.7.33-.9.05-1.2.05-3.6.05s-2.7 0-3.6-.05c-.9-.04-1.4-.2-1.7-.33a2.9 2.9 0 01-1-.65 2.9 2.9 0 01-.65-1c-.13-.3-.29-.8-.33-1.7C4.8 14.7 4.8 14.4 4.8 12s0-2.7.05-3.6c.04-.9.2-1.4.33-1.7.16-.4.35-.7.65-1 .3-.3.6-.5 1-.65.3-.13.8-.29 1.7-.33.9-.05 1.2-.05 3.6-.05z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M13.5 12v8h-3v-8H8.6V9h1.9V7.6C10.5 5.6 11.6 4 14 4h2.2v3h-1.6c-.8 0-1.1.4-1.1 1.1V9h2.8l-.3 3z"/></svg></span>
+    </div>
+    <form class="contact-form">
+      <div class="form-row">
+        <label class="field"><span>Your name</span><input type="text" name="name" placeholder="Nouran Elsaeed" required /></label>
+        <label class="field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required /></label>
+      </div>
+      <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="+20 10 0000 0000" /></label>
+      <label class="field"><span>Your message</span><textarea name="message" rows="4" placeholder="The date, the place and what you have in mind." required></textarea></label>
+      <button type="submit" class="btn btn-solid form-submit">send message</button>
+    </form>
+    <p class="copy">&copy; 2026 Nouri Photography. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>
