@@ -151,7 +151,7 @@ ul{list-style:none}
 
 /* ============ TEAM ============ */
 .team-card{background:#f2ebe7;border-radius:6px;padding:16px 16px 22px;text-align:center;transition:background .3s}
-.team-card:hover{background:var(--tint)}
+.team-card:hover{background:var(--tint-deep)}
 .team-photo{position:relative;margin-bottom:14px}
 .team-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border:6px solid #fff;border-radius:3px}
 .team-social{position:absolute;right:8px;top:12px;display:flex;flex-direction:column;gap:7px;opacity:0;transform:translateX(6px);transition:.3s}
